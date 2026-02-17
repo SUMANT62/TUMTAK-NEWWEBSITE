@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TUMTAK — Custom Sport Brand</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Barlow:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #0A0A0A; --red: #E8002D; --white: #F7F2EA;
+      --grey: #161616; --muted: #555;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--black); color: var(--white); font-family: 'Barlow', sans-serif; overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 52px;
+      background: linear-gradient(to bottom, rgba(10,10,10,0.9), transparent);
+    }
+    .nav-logo { display: inline-block; text-decoration: none; }
+    .nav-logo img { height: 32px; width: auto; display: block; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(247,242,234,0.65); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--white); text-decoration: none; border: 1px solid rgba(232,0,45,0.55); padding: 10px 24px; transition: background 0.2s; }
+    .nav-cta:hover { background: var(--red); border-color: var(--red); }
+
+    /* ─── HERO ─── */
+    .hero-wrapper { position: relative; height: 320vh; }
+    .hero-sticky {
+      position: sticky; top: 0; height: 100vh; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 65% at 18% 65%, rgba(232,0,45,0.16) 0%, transparent 60%),
+        radial-gradient(ellipse 65% 75% at 82% 28%, rgba(160,0,80,0.12) 0%, transparent 58%),
+        radial-gradient(ellipse 50% 45% at 50% 105%, rgba(90,0,180,0.07) 0%, transparent 60%),
+        #0A0A0A;
+    }
+
+    /* Ambient glow orbs */
+    .orb { position: absolute; border-radius: 50%; filter: blur(90px); pointer-events: none; z-index: 0; will-change: transform; }
+    .orb-1 { width: 520px; height: 520px; background: rgba(232,0,45,0.09); top: -120px; left: -120px; }
+    .orb-2 { width: 420px; height: 420px; background: rgba(140,0,100,0.07); top: 25%; right: -80px; }
+    .orb-3 { width: 360px; height: 360px; background: rgba(232,0,45,0.05); bottom: -80px; left: 32%; }
+
+    /* Floating cards scene */
+    .cards-scene { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+    .float-card {
+      position: absolute; border-radius: 20px; overflow: hidden; will-change: transform;
+      box-shadow: 0 28px 72px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.055), inset 0 1px 0 rgba(255,255,255,0.07);
+    }
+    /* Uniform grid with equal spacing - 5 columns x 4 rows */
+    /* Equal horizontal spacing: 4%, 24%, 44%, 64%, 84% (20% gaps) */
+    /* Equal vertical spacing: 5%, 30%, 55%, 80% (25% gaps) */
+    /* Row 1 (Top) */
+    .fc-1 { width: 190px; height: 248px; top: 5%; left: 4%; transform: rotate(-8deg); }
+    .fc-2 { width: 210px; height: 273px; top: 5%; left: 24%; transform: rotate(6deg); }
+    .fc-3 { width: 185px; height: 240px; top: 5%; left: 44%; transform: rotate(5deg); }
+    .fc-4 { width: 200px; height: 260px; top: 5%; left: 64%; transform: rotate(-5deg); }
+    .fc-5 { width: 195px; height: 253px; top: 5%; left: 84%; transform: rotate(-11deg); }
+    /* Row 2 */
+    .fc-6 { width: 205px; height: 266px; top: 30%; left: 4%; transform: rotate(8deg); }
+    .fc-7 { width: 175px; height: 227px; top: 30%; left: 24%; transform: rotate(-4deg); }
+    .fc-8 { width: 220px; height: 286px; top: 30%; left: 44%; transform: rotate(11deg); }
+    .fc-9 { width: 195px; height: 253px; top: 30%; left: 64%; transform: rotate(-6deg); }
+    .fc-10 { width: 210px; height: 273px; top: 30%; left: 84%; transform: rotate(7deg); }
+    /* Row 3 */
+    .fc-11 { width: 180px; height: 234px; top: 55%; left: 4%; transform: rotate(9deg); }
+    .fc-12 { width: 200px; height: 260px; top: 55%; left: 24%; transform: rotate(-7deg); }
+    .fc-13 { width: 215px; height: 279px; top: 55%; left: 44%; transform: rotate(5deg); }
+    .fc-14 { width: 190px; height: 247px; top: 55%; left: 64%; transform: rotate(-11deg); }
+    .fc-15 { width: 205px; height: 266px; top: 55%; left: 84%; transform: rotate(8deg); }
+    /* Row 4 (Bottom) */
+    .fc-16 { width: 195px; height: 253px; top: 80%; left: 4%; transform: rotate(7deg); }
+    .fc-17 { width: 185px; height: 240px; top: 80%; left: 24%; transform: rotate(9deg); }
+    .fc-18 { width: 210px; height: 273px; top: 80%; left: 44%; transform: rotate(-6deg); }
+    .fc-19 { width: 200px; height: 260px; top: 80%; left: 64%; transform: rotate(-7deg); }
+    .fc-20 { width: 195px; height: 253px; top: 80%; left: 84%; transform: rotate(-8deg); }
+
+    .card-inner { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 18px; position: relative; }
+    .card-bg-art { position: absolute; inset: 0; }
+    .card-gradient { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.08) 52%, transparent 100%); }
+    .card-badge { position: absolute; top: 14px; right: 14px; z-index: 2; width: 38px; height: 38px; background: var(--red); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 10px; letter-spacing: 0.05em; color: var(--white); text-align: center; line-height: 1.1; }
+    .card-tag { position: relative; z-index: 2; font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--red); margin-bottom: 3px; }
+    .card-title { position: relative; z-index: 2; font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 0.06em; line-height: 1; color: var(--white); }
+
+    /* Hero text */
+    .hero-text { position: relative; z-index: 10; text-align: center; pointer-events: none; padding: 0 20px; }
+    .hero-eyebrow { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.42em; text-transform: uppercase; color: var(--red); display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 18px; opacity: 0; animation: fadeUp 0.7s 0.3s ease forwards; }
+    .hero-eyebrow::before, .hero-eyebrow::after { content: ''; display: block; width: 26px; height: 1px; background: var(--red); }
+    .hero-h1 { opacity: 0; animation: fadeUp 0.8s 0.5s ease forwards; margin-bottom: 8px; }
+    .hero-h1 img { width: clamp(180px, 28vw, 320px); height: auto; display: block; margin: 0 auto; filter: drop-shadow(0 4px 60px rgba(232,0,45,0.22)); }
+    .hero-sub { font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 300; letter-spacing: 0.26em; text-transform: uppercase; color: rgba(247,242,234,0.45); margin-top: 16px; margin-bottom: 42px; opacity: 0; animation: fadeUp 0.8s 0.72s ease forwards; }
+    .hero-btns { display: flex; align-items: center; justify-content: center; gap: 16px; pointer-events: all; opacity: 0; animation: fadeUp 0.8s 0.88s ease forwards; }
+    .btn-primary { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--white); text-decoration: none; background: var(--red); padding: 16px 40px; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); transition: opacity 0.2s, transform 0.2s; }
+    .btn-primary:hover { opacity: 0.86; transform: translateY(-2px); }
+    .btn-ghost { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(247,242,234,0.6); text-decoration: none; display: flex; align-items: center; gap: 8px; transition: color 0.2s; }
+    .btn-ghost:hover { color: var(--white); }
+    .btn-ghost svg { width: 18px; height: 18px; }
+
+    /* Scroll hint */
+    .scroll-hint { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .scroll-hint span { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: rgba(247,242,234,0.28); }
+    .scroll-mouse { width: 22px; height: 34px; border: 1px solid rgba(247,242,234,0.18); border-radius: 11px; position: relative; overflow: hidden; }
+    .scroll-mouse::after { content: ''; position: absolute; top: 5px; left: 50%; transform: translateX(-50%); width: 3px; height: 6px; background: var(--red); border-radius: 2px; animation: mouseScroll 1.8s ease-in-out infinite; }
+    @keyframes mouseScroll { 0% { top: 5px; opacity: 1; } 80% { top: 18px; opacity: 0; } 100% { top: 5px; opacity: 0; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* TICKER */
+    .ticker-wrap { background: var(--red); overflow: hidden; padding: 13px 0; }
+    .ticker-track { display: flex; white-space: nowrap; animation: ticker 24s linear infinite; }
+    .ticker-track span { font-family: 'Bebas Neue', sans-serif; font-size: 21px; letter-spacing: 0.12em; color: var(--white); padding: 0 28px; }
+    .ticker-track .dot { color: rgba(255,255,255,0.38); padding: 0 6px; }
+    @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* MANIFESTO */
+    .manifesto-wrapper { position: relative; height: 220vh; }
+    .manifesto-sticky { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; overflow: hidden; background: var(--grey); }
+    .manifesto-stripe { position: absolute; z-index: 1; width: 3px; background: linear-gradient(to bottom, transparent, var(--red) 30%, var(--red) 70%, transparent); will-change: transform; }
+    .ms1 { height: 80%; top: 10%; left: 8%; opacity: 0.55; }
+    .ms2 { height: 55%; top: 22%; left: 17%; opacity: 0.22; }
+    .ms3 { height: 88%; top: 6%; right: 11%; opacity: 0.38; }
+    .manifesto-content { position: relative; z-index: 2; padding: 0 10%; max-width: 1100px; }
+    .m-label { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.42em; text-transform: uppercase; color: var(--red); margin-bottom: 28px; display: flex; align-items: center; gap: 10px; }
+    .m-label::before { content: '01'; color: rgba(232,0,45,0.3); font-size: 10px; }
+    .manifesto-headline { font-family: 'Bebas Neue', sans-serif; font-size: clamp(46px, 7vw, 94px); line-height: 1.0; letter-spacing: 0.02em; color: var(--white); }
+    .manifesto-headline em { color: var(--red); font-style: normal; }
+
+    /* PRODUCTS */
+    .products-wrapper { position: relative; height: 260vh; background: var(--black); }
+    .products-sticky {
+      position: sticky; top: 0; height: 100vh;
+      display: flex; align-items: center; overflow: hidden;
+      background: radial-gradient(ellipse 55% 55% at 78% 50%, rgba(232,0,45,0.07) 0%, transparent 65%), var(--black);
+    }
+    .products-text { position: relative; z-index: 5; padding-left: 8%; width: 42%; flex-shrink: 0; }
+    .p-label { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.42em; text-transform: uppercase; color: var(--red); margin-bottom: 18px; }
+    .p-heading { font-family: 'Bebas Neue', sans-serif; font-size: clamp(50px, 6vw, 78px); line-height: 1.0; letter-spacing: 0.02em; color: var(--white); margin-bottom: 22px; }
+    .p-heading span { color: var(--red); }
+    .p-body { font-family: 'Barlow', sans-serif; font-size: 15px; line-height: 1.88; color: rgba(247,242,234,0.48); max-width: 360px; margin-bottom: 36px; }
+    .p-cta { display: inline-flex; align-items: center; gap: 10px; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--white); text-decoration: none; border: 1px solid rgba(232,0,45,0.45); padding: 14px 32px; transition: background 0.2s, border-color 0.2s; }
+    .p-cta:hover { background: var(--red); border-color: var(--red); }
+
+    /* Products floating cards */
+    .products-cards { position: absolute; right: 0; top: 0; bottom: 0; width: 58%; pointer-events: none; }
+    .prod-card { position: absolute; border-radius: 18px; overflow: hidden; will-change: transform; box-shadow: 0 24px 70px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.05); transform-style: preserve-3d; backface-visibility: hidden; }
+    /* Row 1 - Top (evenly spaced) */
+    .pc-1 { width: 196px; height: 255px; top:  5%; left:  5%; transform: rotate(-8deg); }
+    .pc-2 { width: 238px; height: 298px; top:  5%; left: 25%; transform: rotate(6deg); }
+    .pc-3 { width: 218px; height: 278px; top:  5%; left: 45%; transform: rotate(-5deg); }
+    .pc-4 { width: 196px; height: 255px; top:  5%; left: 65%; transform: rotate(5deg); }
+    /* Row 2 (evenly spaced) */
+    .pc-5 { width: 228px; height: 288px; top: 25%; left:  5%; transform: rotate(-5deg); }
+    .pc-6 { width: 208px; height: 268px; top: 25%; left: 25%; transform: rotate(8deg); }
+    .pc-7 { width: 205px; height: 262px; top: 25%; left: 45%; transform: rotate(-11deg); }
+    .pc-8 { width: 192px; height: 248px; top: 25%; left: 65%; transform: rotate(8deg); }
+    /* Row 3 (evenly spaced) */
+    .pc-9 { width: 198px; height: 258px; top: 45%; left:  5%; transform: rotate(-6deg); }
+    .pc-10 { width: 212px; height: 272px; top: 45%; left: 25%; transform: rotate(7deg); }
+    .pc-11 { width: 174px; height: 228px; top: 45%; left: 45%; transform: rotate(9deg); }
+    .pc-12 { width: 188px; height: 242px; top: 45%; left: 65%; transform: rotate(-7deg); }
+    /* Row 4 - Bottom (evenly spaced) */
+    .pc-13 { width: 200px; height: 260px; top: 65%; left:  5%; transform: rotate(-6deg); }
+    .pc-14 { width: 210px; height: 273px; top: 65%; left: 25%; transform: rotate(7deg); }
+    .pc-15 { width: 195px; height: 253px; top: 65%; left: 45%; transform: rotate(-5deg); }
+    .pc-16 { width: 185px; height: 240px; top: 65%; left: 65%; transform: rotate(8deg); }
+
+    /* STATS */
+    .stats-section { position: relative; background: var(--red); padding: 96px 8%; overflow: hidden; }
+    .stats-section::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 800px; height: 200px; background-image: url('images/tumtaklogo.png'); background-size: contain; background-repeat: no-repeat; background-position: center; opacity: 0.1; pointer-events: none; user-select: none; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); position: relative; }
+    .stat-item { padding: 0 40px 0 0; border-right: 1px solid rgba(0,0,0,0.14); }
+    .stat-item:last-child { border: none; }
+    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 86px; line-height: 1; color: var(--black); }
+    .stat-lbl { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(0,0,0,0.52); margin-top: 6px; }
+
+    /* CRAFT */
+    .craft-section { padding: 128px 8%; background: var(--grey); display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .craft-visual { position: relative; height: 548px; }
+    .craft-main-card { position: absolute; inset: 0; border-radius: 20px; overflow: hidden; background: #111; }
+    .craft-accent-card { position: absolute; bottom: -26px; right: -26px; width: 174px; height: 174px; background: var(--red); border-radius: 16px; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; }
+    .craft-accent-big { font-family: 'Bebas Neue', sans-serif; font-size: 58px; line-height: 1; color: var(--black); }
+    .craft-accent-sm { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(0,0,0,0.58); margin-top: 2px; }
+    .craft-heading { font-family: 'Bebas Neue', sans-serif; font-size: clamp(46px, 5vw, 66px); line-height: 1.0; letter-spacing: 0.02em; color: var(--white); margin-bottom: 22px; }
+    .craft-heading span { color: var(--red); }
+    .craft-body { font-family: 'Barlow', sans-serif; font-size: 15px; line-height: 1.88; color: rgba(247,242,234,0.48); max-width: 400px; margin-bottom: 38px; }
+    .features-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .features-list li { font-family: 'Barlow Condensed', sans-serif; font-size: 14px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(247,242,234,0.68); display: flex; align-items: center; gap: 12px; }
+    .features-list li::before { content: ''; width: 6px; height: 6px; flex-shrink: 0; background: var(--red); clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); }
+
+    /* FOOTER */
+    footer { background: var(--black); border-top: 1px solid rgba(232,0,45,0.14); padding: 50px 8%; display: flex; justify-content: space-between; align-items: center; }
+    .f-logo { display: inline-block; }
+    .f-logo img { height: 40px; width: auto; display: block; }
+    .f-copy { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+    .f-links { display: flex; gap: 24px; list-style: none; }
+    .f-links a { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .f-links a:hover { color: var(--red); }
+
+    /* WhatsApp Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+    }
+    .whatsapp-float svg {
+      width: 32px;
+      height: 32px;
+      fill: var(--white);
+    }
+
+    /* WhatsApp Popup Modal */
+    .whatsapp-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .whatsapp-modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .whatsapp-modal-content {
+      background: var(--black);
+      border: 1px solid rgba(232, 0, 45, 0.3);
+      border-radius: 20px;
+      padding: 48px 40px;
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+      position: relative;
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    }
+    .whatsapp-modal.active .whatsapp-modal-content {
+      transform: scale(1);
+    }
+    .whatsapp-modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: var(--white);
+      font-size: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.6;
+      transition: opacity 0.2s;
+      font-family: 'Barlow Condensed', sans-serif;
+    }
+    .whatsapp-modal-close:hover {
+      opacity: 1;
+    }
+    .whatsapp-modal-icon {
+      width: 64px;
+      height: 64px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+    .whatsapp-modal-icon svg {
+      width: 36px;
+      height: 36px;
+      fill: var(--white);
+    }
+    .whatsapp-modal-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      letter-spacing: 0.1em;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .whatsapp-modal-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(247, 242, 234, 0.6);
+      margin-bottom: 24px;
+    }
+    .whatsapp-modal-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 42px;
+      letter-spacing: 0.05em;
+      color: var(--red);
+      margin-bottom: 32px;
+      word-break: break-all;
+    }
+    .whatsapp-modal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      background: #25D366;
+      padding: 16px 40px;
+      border-radius: 8px;
+      transition: background 0.2s, transform 0.2s;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    }
+    .whatsapp-modal-btn:hover {
+      background: #20BA5A;
+      transform: translateY(-2px);
+    }
+    .whatsapp-modal-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--white);
+    }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.72s ease, transform 0.72s ease; }
+    .reveal.vis { opacity: 1; transform: none; }
+    .rd1 { transition-delay: 0.12s; } .rd2 { transition-delay: 0.24s; } .rd3 { transition-delay: 0.36s; }
+
+    @media (max-width: 860px) {
+      nav { padding: 18px 22px; } .nav-links, .nav-cta { display: none; }
+      .hero-h1 img { width: 200px; }
+      .hero-wrapper { height: 260vh; }
+      /* Mobile: Show all 20 cards in uniform grid - reduced overlap with better spacing */
+      .float-card {
+        width: 115px !important; height: 149px !important;
+        border-radius: 14px;
+      }
+      /* Better spacing to prevent overlap: 0.5%, 20.5%, 40.5%, 60.5%, 80.5% (20% gaps) */
+      /* Increased vertical spacing: 5%, 25%, 45%, 65% (20% gaps) */
+      /* Row 1 (Top) - Position with !important, rotation without to allow parallax */
+      .fc-1 { top: 5% !important; left: 0.5% !important; transform: rotate(-6deg); }
+      .fc-2 { top: 5% !important; left: 20.5% !important; transform: rotate(5deg); }
+      .fc-3 { top: 5% !important; left: 40.5% !important; transform: rotate(4deg); }
+      .fc-4 { top: 5% !important; left: 60.5% !important; transform: rotate(-4deg); }
+      .fc-5 { top: 5% !important; left: 80.5% !important; transform: rotate(-8deg); }
+      /* Row 2 */
+      .fc-6 { top: 25% !important; left: 0.5% !important; transform: rotate(6deg); }
+      .fc-7 { top: 25% !important; left: 20.5% !important; transform: rotate(-3deg); }
+      .fc-8 { top: 25% !important; left: 40.5% !important; transform: rotate(8deg); }
+      .fc-9 { top: 25% !important; left: 60.5% !important; transform: rotate(-5deg); }
+      .fc-10 { top: 25% !important; left: 80.5% !important; transform: rotate(6deg); }
+      /* Row 3 */
+      .fc-11 { top: 45% !important; left: 0.5% !important; transform: rotate(7deg); }
+      .fc-12 { top: 45% !important; left: 20.5% !important; transform: rotate(-5deg); }
+      .fc-13 { top: 45% !important; left: 40.5% !important; transform: rotate(4deg); }
+      .fc-14 { top: 45% !important; left: 60.5% !important; transform: rotate(-8deg); }
+      .fc-15 { top: 45% !important; left: 80.5% !important; transform: rotate(6deg); }
+      /* Row 4 (Bottom) - Responsive positioning */
+      .fc-16 { top: 65% !important; left: 0.5% !important; transform: rotate(6deg); }
+      .fc-17 { top: 65% !important; left: 20.5% !important; transform: rotate(7deg); }
+      .fc-18 { top: 65% !important; left: 40.5% !important; transform: rotate(-5deg); }
+      .fc-19 { top: 65% !important; left: 60.5% !important; transform: rotate(-6deg); }
+      .fc-20 { top: 65% !important; left: 80.5% !important; transform: rotate(-6deg); }
+      .card-inner { padding: 12px; }
+      .card-title { font-size: 16px !important; }
+      .card-tag { font-size: 7px !important; margin-bottom: 2px; }
+      .card-badge { width: 26px !important; height: 26px !important; font-size: 7px !important; top: 10px !important; right: 10px !important; }
+      /* Responsive buttons */
+      .hero-btns { flex-direction: column; gap: 12px; width: 100%; padding: 0 20px; }
+      .btn-primary { width: 100%; max-width: 300px; padding: 14px 32px; font-size: 12px; text-align: center; }
+      .btn-ghost { justify-content: center; font-size: 12px; }
+      .products-text { width: 100%; padding: 0 6%; }
+      .products-sticky { flex-direction: column; align-items: flex-start; padding-bottom: 40px; }
+      .products-cards { 
+        display: block !important; 
+        position: relative; 
+        width: 100%; 
+        height: auto; 
+        min-height: 580px;
+        margin-top: 40px;
+        padding: 0 4% 20px 4%;
+      }
+      .prod-card {
+        width: 110px !important; height: 143px !important;
+        border-radius: 12px;
+      }
+      /* Row 1 - Top (evenly spaced) */
+      .pc-1 { top: 2% !important; left: 2% !important; transform: rotate(-6deg); }
+      .pc-2 { top: 2% !important; left: 34% !important; transform: rotate(5deg); }
+      .pc-3 { top: 2% !important; left: 66% !important; transform: rotate(-4deg); }
+      .pc-4 { top: 2% !important; left: 18% !important; transform: rotate(4deg); }
+      /* Row 2 (evenly spaced) */
+      .pc-5 { top: 18% !important; left: 2% !important; transform: rotate(-4deg); }
+      .pc-6 { top: 18% !important; left: 34% !important; transform: rotate(6deg); }
+      .pc-7 { top: 18% !important; left: 66% !important; transform: rotate(-8deg); }
+      .pc-8 { top: 18% !important; left: 18% !important; transform: rotate(7deg); }
+      /* Row 3 (evenly spaced) */
+      .pc-9 { top: 34% !important; left: 2% !important; transform: rotate(-5deg); }
+      .pc-10 { top: 34% !important; left: 34% !important; transform: rotate(6deg); }
+      .pc-11 { top: 34% !important; left: 66% !important; transform: rotate(8deg); }
+      .pc-12 { top: 34% !important; left: 18% !important; transform: rotate(-6deg); }
+      /* Row 4 - Bottom (evenly spaced) */
+      .pc-13 { top: 45% !important; left: 5% !important; transform: rotate(-5deg); }
+      .pc-14 { top: 45% !important; left: 33% !important; transform: rotate(6deg); }
+      .pc-15 { top: 45% !important; left: 66% !important; transform: rotate(-7deg); }
+      .pc-16 { top: 45% !important; left: 85% !important; transform: rotate(5deg); }
+      .craft-section { grid-template-columns: 1fr; }
+      .craft-visual { height: 300px; }
+      .stats-section { padding: 60px 6%; }
+      .stats-section::before { width: 400px; height: 100px; }
+      .stats-grid { grid-template-columns: repeat(2,1fr); gap: 32px; }
+      .stat-item { padding: 0; border: none; text-align: center; }
+      .stat-num { font-size: 56px; }
+      .stat-lbl { font-size: 10px; margin-top: 8px; }
+      footer { flex-direction: column; gap: 22px; text-align: center; }
+      .f-links { justify-content: center; }
+      .whatsapp-float {
+        width: 56px;
+        height: 56px;
+        bottom: 20px;
+        right: 20px;
+      }
+      .whatsapp-float svg {
+        width: 28px;
+        height: 28px;
+      }
+      .whatsapp-modal-content {
+        padding: 36px 28px;
+        max-width: 90%;
+      }
+      .whatsapp-modal-title {
+        font-size: 28px;
+      }
+      .whatsapp-modal-number {
+        font-size: 36px;
+      }
+      .whatsapp-modal-btn {
+        padding: 14px 32px;
+        font-size: 12px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .float-card, .prod-card {
+        width: 100px !important; height: 130px !important;
+      }
+      .products-cards {
+        min-height: 520px !important;
+      }
+      .card-title { font-size: 14px !important; }
+      .card-tag { font-size: 6px !important; }
+      .card-badge { width: 24px !important; height: 24px !important; font-size: 6px !important; }
+      /* Uniform grid for very small screens - Better spacing to prevent overlap */
+      /* Row 1 */
+      .fc-1 { top: 5% !important; left: 0% !important; } 
+      .fc-2 { top: 5% !important; left: 20% !important; }
+      .fc-3 { top: 5% !important; left: 40% !important; }
+      .fc-4 { top: 5% !important; left: 60% !important; }
+      .fc-5 { top: 5% !important; left: 80% !important; }
+      /* Row 2 */
+      .fc-6 { top: 25% !important; left: 0% !important; }
+      .fc-7 { top: 25% !important; left: 20% !important; }
+      .fc-8 { top: 25% !important; left: 40% !important; }
+      .fc-9 { top: 25% !important; left: 60% !important; }
+      .fc-10 { top: 25% !important; left: 80% !important; }
+      /* Row 3 */
+      .fc-11 { top: 45% !important; left: 0% !important; }
+      .fc-12 { top: 45% !important; left: 20% !important; }
+      .fc-13 { top: 45% !important; left: 40% !important; }
+      .fc-14 { top: 45% !important; left: 60% !important; }
+      .fc-15 { top: 45% !important; left: 80% !important; }
+      /* Row 4 - Responsive bottom positioning */
+      .fc-16 { top: 65% !important; left: 0% !important; }
+      .fc-17 { top: 65% !important; left: 20% !important; }
+      .fc-18 { top: 65% !important; left: 40% !important; }
+      .fc-19 { top: 65% !important; left: 60% !important; }
+      .fc-20 { top: 65% !important; left: 80% !important; }
+      /* Responsive buttons for small screens */
+      .hero-h1 img { width: 160px; }
+      .hero-btns { flex-direction: column; gap: 10px; }
+      .btn-primary { width: 100%; max-width: 280px; padding: 12px 28px; font-size: 11px; }
+      .btn-ghost { font-size: 11px; }
+      .pc-1, .pc-4, .pc-7, .pc-9, .pc-11 { left: 1% !important; }
+      .pc-2, .pc-5, .pc-8, .pc-10, .pc-12 { left: 34% !important; }
+      .pc-3, .pc-6 { left: 67% !important; }
+      /* Bottom row - evenly spaced 4 cards */
+      .pc-13 { left: 5% !important; }
+      .pc-14 { left: 33% !important; }
+      .pc-15 { left: 66% !important; }
+      .pc-16 { left: 85% !important; }
+      /* Stats section for very small screens */
+      .stats-section { padding: 48px 5%; }
+      .stats-section::before { width: 300px; height: 75px; }
+      .stats-grid { grid-template-columns: repeat(2,1fr); gap: 24px; }
+      .stat-num { font-size: 42px; }
+      .stat-lbl { font-size: 9px; letter-spacing: 0.2em; margin-top: 6px; }
+    }
+    
+    @media (max-width: 360px) {
+      /* Extra small screens - stack stats vertically */
+      .stats-section { padding: 40px 4%; }
+      .stats-section::before { width: 250px; height: 60px; }
+      .stats-grid { grid-template-columns: 1fr; gap: 28px; }
+      .stat-num { font-size: 48px; }
+      .stat-lbl { font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo"><img src="images/tumtaklogo.png" alt="TUMTAK Logo"></a>
+  <ul class="nav-links">
+    <li><a href="#manifesto">Brand</a></li>
+    <li><a href="#products">Collection</a></li>
+    <li><a href="#craft">Craft</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Shop Now</a>
+</nav>
+
+
+<!-- ════ HERO ════ -->
+<div class="hero-wrapper" id="heroWrapper">
+  <div class="hero-sticky">
+    <div class="hero-bg"></div>
+    <div class="orb orb-1" id="orb1"></div>
+    <div class="orb orb-2" id="orb2"></div>
+    <div class="orb orb-3" id="orb3"></div>
+
+    <div class="cards-scene">
+      <!-- Card 1 -->
+      <div class="float-card fc-1" id="fc1">
+        <div class="card-inner" style="background:#0e0e0e">
+          <div class="card-bg-art"><img src="images/jersey-1.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div>
+          <div class="card-gradient"></div>
+          <div class="card-badge">NEW</div>
+          <div class="card-tag">Performance</div><div class="card-title">Match Kit</div>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="float-card fc-2" id="fc2">
+        <div class="card-inner" style="background:#0a000f">
+          <div class="card-bg-art"><img src="images/jersey-2.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div>
+          <div class="card-gradient"></div>
+          <div class="card-tag">Running</div><div class="card-title">Speed Tee</div>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="float-card fc-3" id="fc3">
+        <div class="card-inner" style="background:#000a0d">
+          <div class="card-bg-art"><img src="images/jersey-3.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div>
+          <div class="card-gradient"></div>
+          <div class="card-tag">Training</div><div class="card-title">Flex Short</div>
+        </div>
+      </div>
+      <!-- Card 4 — big jersey -->
+      <div class="float-card fc-4" id="fc4">
+        <div class="card-inner" style="background:#120005">
+          <div class="card-bg-art"><img src="images/jersey-4.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div>
+          <div class="card-gradient"></div>
+          <div class="card-badge">HOT</div>
+          <div class="card-tag">Custom</div><div class="card-title">Pro Jersey</div>
+        </div>
+      </div>
+      <!-- Card 5 -->
+      <div class="float-card fc-5" id="fc5">
+        <div class="card-inner" style="background:#0a0800">
+          <div class="card-bg-art"><img src="images/jersey-5.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div>
+          <div class="card-gradient"></div>
+          <div class="card-tag">Accessories</div><div class="card-title">Sport Cap</div>
+        </div>
+      </div>
+      <!-- Card 6 -->
+      <div class="float-card fc-6" id="fc6">
+        <div class="card-inner" style="background:#00080a">
+          <div class="card-bg-art"><img src="images/jersey-6.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div>
+          <div class="card-gradient"></div>
+          <div class="card-tag">Bottoms</div><div class="card-title">Match Short</div>
+        </div>
+      </div>
+      <!-- Card 7 -->
+      <div class="float-card fc-7" id="fc7">
+        <div class="card-inner" style="background:#0d0000">
+          <div class="card-bg-art"><img src="images/jersey-7.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div>
+          <div class="card-gradient"></div>
+          <div class="card-tag">Essentials</div><div class="card-title">Team Tee</div>
+        </div>
+      </div>
+      <!-- Card 8 -->
+      <div class="float-card fc-8" id="fc8">
+        <div class="card-inner" style="background:#030310">
+          <div class="card-bg-art"><img src="images/jersey-8.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div>
+          <div class="card-gradient"></div>
+          <div class="card-tag">Goalkeeper</div><div class="card-title">GK Jersey</div>
+        </div>
+      </div>
+      <!-- Card 9 -->
+      <div class="float-card fc-9" id="fc9">
+        <div class="card-inner" style="background:#0a0e0f">
+          <div class="card-bg-art"><img src="images/jersey-9.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div>
+          <div class="card-gradient"></div>
+          <div class="card-badge">NEW</div>
+          <div class="card-tag">Training</div><div class="card-title">Warm Up</div>
+        </div>
+      </div>
+      <!-- Card 10 -->
+      <div class="float-card fc-10" id="fc10">
+        <div class="card-inner" style="background:#0f0005">
+          <div class="card-bg-art"><img src="images/jersey-10.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div>
+          <div class="card-gradient"></div>
+          <div class="card-tag">Away</div><div class="card-title">Dark Kit</div>
+        </div>
+      </div>
+      <!-- Card 11 -->
+      <div class="float-card fc-11" id="fc11">
+        <div class="card-inner" style="background:#000a08">
+          <div class="card-bg-art"><img src="images/jersey-11.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div>
+          <div class="card-gradient"></div>
+          <div class="card-tag">Essentials</div><div class="card-title">Base Layer</div>
+        </div>
+      </div>
+      <!-- Card 12 -->
+      <div class="float-card fc-12" id="fc12">
+        <div class="card-inner" style="background:#08000a">
+          <div class="card-bg-art"><img src="images/jersey-12.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div>
+          <div class="card-gradient"></div>
+          <div class="card-badge">HOT</div>
+          <div class="card-tag">Limited</div><div class="card-title">Elite Set</div>
+        </div>
+      </div>
+      <!-- Card 13 -->
+      <div class="float-card fc-13" id="fc13">
+        <div class="card-inner" style="background:#0a0e0f">
+          <div class="card-bg-art"><img src="images/jersey-13.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div>
+          <div class="card-gradient"></div>
+          <div class="card-tag">Training</div><div class="card-title">Warm Up</div>
+        </div>
+      </div>
+      <!-- Card 14 -->
+      <div class="float-card fc-14" id="fc14">
+        <div class="card-inner" style="background:#0f0005">
+          <div class="card-bg-art"><img src="images/jersey-14.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div>
+          <div class="card-gradient"></div>
+          <div class="card-badge">NEW</div>
+          <div class="card-tag">Away</div><div class="card-title">Dark Kit</div>
+        </div>
+      </div>
+      <!-- Card 15 -->
+      <div class="float-card fc-15" id="fc15">
+        <div class="card-inner" style="background:#000a08">
+          <div class="card-bg-art"><img src="images/jersey-15.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div>
+          <div class="card-gradient"></div>
+          <div class="card-tag">Essentials</div><div class="card-title">Base Layer</div>
+        </div>
+      </div>
+      <!-- Card 16 -->
+      <div class="float-card fc-16" id="fc16">
+        <div class="card-inner" style="background:#0d0000">
+          <div class="card-bg-art"><img src="images/jersey-16.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div>
+          <div class="card-gradient"></div>
+          <div class="card-tag">Essentials</div><div class="card-title">Team Tee</div>
+        </div>
+      </div>
+      <!-- Card 17 -->
+      <div class="float-card fc-17" id="fc17">
+        <div class="card-inner" style="background:#030310">
+          <div class="card-bg-art"><img src="images/jersey-17.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div>
+          <div class="card-gradient"></div>
+          <div class="card-tag">Goalkeeper</div><div class="card-title">GK Jersey</div>
+        </div>
+      </div>
+      <!-- Card 18 -->
+      <div class="float-card fc-18" id="fc18">
+        <div class="card-inner" style="background:#0a0800">
+          <div class="card-bg-art"><img src="images/jersey-18.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div>
+          <div class="card-gradient"></div>
+          <div class="card-tag">Accessories</div><div class="card-title">Sport Cap</div>
+        </div>
+      </div>
+      <!-- Card 19 -->
+      <div class="float-card fc-19" id="fc19">
+        <div class="card-inner" style="background:#00080a">
+          <div class="card-bg-art"><img src="images/jersey-19.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div>
+          <div class="card-gradient"></div>
+          <div class="card-badge">HOT</div>
+          <div class="card-tag">Bottoms</div><div class="card-title">Match Short</div>
+        </div>
+      </div>
+      <!-- Card 20 -->
+      <div class="float-card fc-20" id="fc20">
+        <div class="card-inner" style="background:#120005">
+          <div class="card-bg-art"><img src="images/jersey-20.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div>
+          <div class="card-gradient"></div>
+          <div class="card-badge">NEW</div>
+          <div class="card-tag">Custom</div><div class="card-title">Pro Jersey</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-text">
+      <div class="hero-eyebrow">Custom Sport Brand</div>
+      <h1 class="hero-h1"><img src="images/tumtaklogo.png" alt="TUMTAK"></h1>
+      <p class="hero-sub">Built for Athletes. Made to Order.</p>
+      <div class="hero-btns">
+        <a href="#products" class="btn-primary">Explore Collection</a>
+        <a href="#craft" class="btn-ghost">
+          <svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" stroke="currentColor" stroke-width="1.2"/><path d="M7 9L11 9M9 7L11 9L9 11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Our Craft
+        </a>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-mouse"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track" id="ticker">
+    <span>TUMTAK</span><span class="dot">◆</span><span>Custom Sport Kits</span><span class="dot">◆</span><span>Performance Wear</span><span class="dot">◆</span><span>Team Jerseys</span><span class="dot">◆</span><span>Built to Win</span><span class="dot">◆</span><span>100% Custom</span><span class="dot">◆</span><span>TUMTAK</span><span class="dot">◆</span><span>Custom Sport Kits</span><span class="dot">◆</span><span>Performance Wear</span><span class="dot">◆</span><span>Team Jerseys</span><span class="dot">◆</span><span>Built to Win</span><span class="dot">◆</span><span>100% Custom</span><span class="dot">◆</span>
+  </div>
+</div>
+
+
+<!-- MANIFESTO -->
+<div class="manifesto-wrapper" id="manifestoWrapper">
+  <div class="manifesto-sticky">
+    <div class="manifesto-stripe ms1" id="ms1"></div>
+    <div class="manifesto-stripe ms2" id="ms2"></div>
+    <div class="manifesto-stripe ms3" id="ms3"></div>
+    <div class="manifesto-content">
+      <div class="m-label reveal">Our Manifesto</div>
+      <h2 class="manifesto-headline reveal rd1">We don't<br>make gear.<br>We forge <em>armour</em><br>for athletes who<br>refuse <em>ordinary.</em></h2>
+    </div>
+  </div>
+</div>
+
+
+<!-- PRODUCTS -->
+<div class="products-wrapper" id="productsWrapper">
+  <div class="products-sticky">
+    <div class="products-text">
+      <div class="p-label reveal">The Collection</div>
+      <h2 class="p-heading reveal rd1">Every Kit.<br><span>Your Rules.</span></h2>
+      <p class="p-body reveal rd2">Custom sport kits built around your identity. Pick your colorway, add your badge — we'll build it stitch by stitch.</p>
+      <a href="#" class="p-cta reveal rd3">Browse All Kits</a>
+    </div>
+    <div class="products-cards">
+      <div class="prod-card pc-1" id="pc1">
+        <div class="card-inner" style="background:#0e0e0e"><div class="card-bg-art"><img src="images/jersey-21.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div><div class="card-gradient"></div><div class="card-tag">Bestseller</div><div class="card-title">Classic Home Kit</div></div>
+      </div>
+      <div class="prod-card pc-2" id="pc2">
+        <div class="card-inner" style="background:#060018"><div class="card-bg-art"><img src="images/jersey-22.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div><div class="card-gradient"></div><div class="card-badge">NEW</div><div class="card-tag">Away Kit</div><div class="card-title">Shadow Jersey</div></div>
+      </div>
+      <div class="prod-card pc-3" id="pc3">
+        <div class="card-inner" style="background:#001808"><div class="card-bg-art"><img src="images/jersey-9.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div><div class="card-gradient"></div><div class="card-tag">Goalkeeper</div><div class="card-title">Keeper Set</div></div>
+      </div>
+      <div class="prod-card pc-4" id="pc4">
+        <div class="card-inner" style="background:#100800"><div class="card-bg-art"><img src="images/jersey-10.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div><div class="card-gradient"></div><div class="card-tag">Training</div><div class="card-title">Drill Top</div></div>
+      </div>
+      <div class="prod-card pc-5" id="pc5">
+        <div class="card-inner" style="background:#120005"><div class="card-bg-art"><img src="images/jersey-11.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div><div class="card-gradient"></div><div class="card-badge">HOT</div><div class="card-tag">Full Kit</div><div class="card-title">Pro Set</div></div>
+      </div>
+      <div class="prod-card pc-6" id="pc6">
+        <div class="card-inner" style="background:#00080f"><div class="card-bg-art"><img src="images/jersey-12.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div><div class="card-gradient"></div><div class="card-tag">Away</div><div class="card-title">Ice Blue Kit</div></div>
+      </div>
+      <div class="prod-card pc-7" id="pc7">
+        <div class="card-inner" style="background:#0a0800"><div class="card-bg-art"><img src="images/jersey-13.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div><div class="card-gradient"></div><div class="card-tag">Training</div><div class="card-title">Drill Short</div></div>
+      </div>
+      <div class="prod-card pc-8" id="pc8">
+        <div class="card-inner" style="background:#00080a"><div class="card-bg-art"><img src="images/jersey-14.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div><div class="card-gradient"></div><div class="card-badge">NEW</div><div class="card-tag">Bottoms</div><div class="card-title">Match Short</div></div>
+      </div>
+      <div class="prod-card pc-9" id="pc9">
+        <div class="card-inner" style="background:#0a0e0f"><div class="card-bg-art"><img src="images/jersey-15.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div><div class="card-gradient"></div><div class="card-tag">Warm Up</div><div class="card-title">Track Top</div></div>
+      </div>
+      <div class="prod-card pc-10" id="pc10">
+        <div class="card-inner" style="background:#0f0005"><div class="card-bg-art"><img src="images/jersey-16.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div><div class="card-gradient"></div><div class="card-tag">Away</div><div class="card-title">Dark Kit</div></div>
+      </div>
+      <div class="prod-card pc-11" id="pc11">
+        <div class="card-inner" style="background:#000a08"><div class="card-bg-art"><img src="images/jersey-17.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div><div class="card-gradient"></div><div class="card-tag">Essentials</div><div class="card-title">Base Layer</div></div>
+      </div>
+      <div class="prod-card pc-12" id="pc12">
+        <div class="card-inner" style="background:#08000a"><div class="card-bg-art"><img src="images/jersey-18.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div><div class="card-gradient"></div><div class="card-badge">HOT</div><div class="card-tag">Limited</div><div class="card-title">Elite Set</div></div>
+      </div>
+      <div class="prod-card pc-13" id="pc13">
+        <div class="card-inner" style="background:#0a0e0f"><div class="card-bg-art"><img src="images/jersey-19.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div><div class="card-gradient"></div><div class="card-badge">NEW</div><div class="card-tag">Training</div><div class="card-title">Practice Kit</div></div>
+      </div>
+      <div class="prod-card pc-14" id="pc14">
+        <div class="card-inner" style="background:#0f0005"><div class="card-bg-art"><img src="images/jersey-20.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div><div class="card-gradient"></div><div class="card-tag">Away</div><div class="card-title">Stadium Kit</div></div>
+      </div>
+      <div class="prod-card pc-15" id="pc15">
+        <div class="card-inner" style="background:#000a08"><div class="card-bg-art"><img src="images/jersey-1.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div><div class="card-gradient"></div><div class="card-tag">Essentials</div><div class="card-title">Training Tee</div></div>
+      </div>
+      <div class="prod-card pc-16" id="pc16">
+        <div class="card-inner" style="background:#08000a"><div class="card-bg-art"><img src="images/jersey-2.jpg" alt="TUMTAK Product" style="width:100%;height:100%;object-fit:cover;"/></div><div class="card-gradient"></div><div class="card-badge">HOT</div><div class="card-tag">Limited</div><div class="card-title">Champion Set</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- STATS -->
+<section class="stats-section" id="stats">
+  <div class="stats-grid">
+    <div class="stat-item reveal"><div class="stat-num" data-target="2400">0</div><div class="stat-lbl">Kits Delivered</div></div>
+    <div class="stat-item reveal rd1"><div class="stat-num" data-target="180">0</div><div class="stat-lbl">Active Teams</div></div>
+    <div class="stat-item reveal rd2"><div class="stat-num" data-target="48">0</div><div class="stat-lbl">Custom Colorways</div></div>
+    <div class="stat-item reveal rd3"><div class="stat-num" data-target="100">0</div><div class="stat-lbl">% Custom Made</div></div>
+  </div>
+</section>
+
+
+<!-- CRAFT -->
+<section class="craft-section" id="craft">
+  <div class="craft-visual">
+    <div class="craft-main-card">
+      <svg viewBox="0 0 560 548" fill="none" style="width:100%;height:100%">
+        <rect width="560" height="548" fill="#111"/>
+        <defs><radialGradient id="cg" cx="38%" cy="38%" r="58%"><stop offset="0%" stop-color="#E8002D" stop-opacity="0.18"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
+        <rect width="560" height="548" fill="url(#cg)"/>
+        <g opacity="0.045" stroke="#F7F2EA" stroke-width="0.5">
+          <line x1="0" y1="38" x2="560" y2="38"/><line x1="0" y1="76" x2="560" y2="76"/><line x1="0" y1="114" x2="560" y2="114"/><line x1="0" y1="152" x2="560" y2="152"/><line x1="0" y1="190" x2="560" y2="190"/><line x1="0" y1="228" x2="560" y2="228"/><line x1="0" y1="266" x2="560" y2="266"/><line x1="0" y1="304" x2="560" y2="304"/><line x1="0" y1="342" x2="560" y2="342"/><line x1="0" y1="380" x2="560" y2="380"/><line x1="0" y1="418" x2="560" y2="418"/><line x1="0" y1="456" x2="560" y2="456"/><line x1="0" y1="494" x2="560" y2="494"/><line x1="0" y1="532" x2="560" y2="532"/>
+          <line x1="38" y1="0" x2="38" y2="548"/><line x1="76" y1="0" x2="76" y2="548"/><line x1="114" y1="0" x2="114" y2="548"/><line x1="152" y1="0" x2="152" y2="548"/><line x1="190" y1="0" x2="190" y2="548"/><line x1="228" y1="0" x2="228" y2="548"/><line x1="266" y1="0" x2="266" y2="548"/><line x1="304" y1="0" x2="304" y2="548"/><line x1="342" y1="0" x2="342" y2="548"/><line x1="380" y1="0" x2="380" y2="548"/><line x1="418" y1="0" x2="418" y2="548"/><line x1="456" y1="0" x2="456" y2="548"/><line x1="494" y1="0" x2="494" y2="548"/><line x1="532" y1="0" x2="532" y2="548"/>
+        </g>
+        <text x="280" y="380" font-size="480" fill="rgba(232,0,45,0.08)" text-anchor="middle" dominant-baseline="middle" font-family="serif">T</text>
+        <text x="48" y="524" font-size="26" fill="rgba(247,242,234,0.15)" letter-spacing="0.35em" font-family="sans-serif">TUMTAK SPORT</text>
+      </svg>
+    </div>
+    <div class="craft-accent-card">
+      <div class="craft-accent-big">100%</div>
+      <div class="craft-accent-sm">Custom Made</div>
+    </div>
+  </div>
+  <div class="craft-text">
+    <div class="p-label reveal">The TUMTAK Craft</div>
+    <h2 class="craft-heading reveal rd1">Built for<br><span>Champions.</span></h2>
+    <p class="craft-body reveal rd2">Every stitch, every panel, every detail engineered for peak performance. When you wear TUMTAK, you wear your identity on the field.</p>
+    <ul class="features-list reveal rd3">
+      <li>Performance moisture-wicking fabrics</li>
+      <li>Full sublimation custom print</li>
+      <li>Team name, numbers & logo integration</li>
+      <li>High-durability sport stitching</li>
+      <li>Fast 10–14 day turnaround</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo"><img src="images/tumtaklogo.png" alt="TUMTAK Logo"></div>
+  <p class="f-copy">© 2025 TUMTAK. All Rights Reserved.</p>
+  <ul class="f-links">
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">WhatsApp</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</footer>
+
+
+<script>
+// ════════════════════════════════════════
+// TINDER-STYLE PARALLAX
+// Cards scattered around the screen drift
+// at different speeds / directions / rotations
+// as the user scrolls — just like Tinder's homepage
+// ════════════════════════════════════════
+
+const heroCardCfg = [
+  { id:'fc1', vy:-0.25, vx: 0, vr: 0 },
+  { id:'fc2', vy:-0.28, vx: 0, vr: 0 },
+  { id:'fc3', vy:-0.22, vx: 0, vr: 0 },
+  { id:'fc4', vy:-0.30, vx: 0, vr: 0 },
+  { id:'fc5', vy:-0.24, vx: 0, vr: 0 },
+  { id:'fc6', vy:-0.26, vx: 0, vr: 0 },
+  { id:'fc7', vy:-0.23, vx: 0, vr: 0 },
+  { id:'fc8', vy:-0.27, vx: 0, vr: 0 },
+  { id:'fc9', vy:-0.25, vx: 0, vr: 0 },
+  { id:'fc10', vy:-0.29, vx: 0, vr: 0 },
+  { id:'fc11', vy:-0.21, vx: 0, vr: 0 },
+  { id:'fc12', vy:-0.24, vx: 0, vr: 0 },
+  { id:'fc13', vy:-0.26, vx: 0, vr: 0 },
+  { id:'fc14', vy:-0.28, vx: 0, vr: 0 },
+  { id:'fc15', vy:-0.22, vx: 0, vr: 0 },
+  { id:'fc16', vy:-0.27, vx: 0, vr: 0 },
+  { id:'fc17', vy:-0.23, vx: 0, vr: 0 },
+  { id:'fc18', vy:-0.25, vx: 0, vr: 0 },
+  { id:'fc19', vy:-0.24, vx: 0, vr: 0 },
+  { id:'fc20', vy:-0.29, vx: 0, vr: 0 },
+];
+const prodCardCfg = [
+  { id:'pc1', vy:-0.18, vx: 0.04, vr: 0.012 },
+  { id:'pc2', vy:-0.18, vx:-0.04, vr:-0.012 },
+  { id:'pc3', vy:-0.20, vx: 0.05, vr: 0.014 },
+  { id:'pc4', vy:-0.20, vx: 0.04, vr:-0.014 },
+  { id:'pc5', vy:-0.22, vx:-0.04, vr: 0.016 },
+  { id:'pc6', vy:-0.22, vx: 0.06, vr:-0.016 },
+  { id:'pc7', vy:-0.19, vx:-0.05, vr: 0.013 },
+  { id:'pc8', vy:-0.19, vx: 0.03, vr:-0.013 },
+  { id:'pc9', vy:-0.21, vx: 0.04, vr: 0.015 },
+  { id:'pc10', vy:-0.21, vx:-0.05, vr:-0.015 },
+  { id:'pc11', vy:-0.17, vx: 0.05, vr: 0.011 },
+  { id:'pc12', vy:-0.17, vx:-0.04, vr:-0.011 },
+  { id:'pc13', vy:-0.19, vx: 0.03, vr: 0.013 },
+  { id:'pc14', vy:-0.20, vx:-0.04, vr:-0.014 },
+  { id:'pc15', vy:-0.18, vx: 0.05, vr: 0.012 },
+  { id:'pc16', vy:-0.21, vx:-0.03, vr:-0.015 },
+];
+
+// Read CSS base rotation from transform style
+function getBaseRot(id) {
+  const el = document.getElementById(id);
+  if (!el) return 0;
+  const m = window.getComputedStyle(el).transform;
+  if (!m || m === 'none') return 0;
+  const v = m.replace(/[^\d,.\-]/g,'').split(',');
+  if (v.length >= 6) return Math.round(Math.atan2(+v[1], +v[0]) * 180/Math.PI);
+  return 0;
+}
+
+// Base rotations - will be recalculated on resize for mobile
+const baseRot = {};
+function initBaseRotations() {
+  [...heroCardCfg, ...prodCardCfg].forEach(c => { 
+    baseRot[c.id] = getBaseRot(c.id); 
+  });
+}
+initBaseRotations();
+
+// Recalculate base rotations on resize (for mobile responsive changes)
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    initBaseRotations();
+    runParallax();
+  }, 150);
+});
+
+const orbCfg = [
+  { id:'orb1', vy: 0.08 },
+  { id:'orb2', vy:-0.12 },
+  { id:'orb3', vy: 0.06 },
+];
+const stripeCfg = [
+  { id:'ms1', vy: 0.16 },
+  { id:'ms2', vy: 0.27 },
+  { id:'ms3', vy:-0.19 },
+];
+
+let ticking = false;
+
+function runParallax() {
+  const sy = window.scrollY;
+
+  // Hero cards
+  const hw = document.getElementById('heroWrapper');
+  if (hw) {
+    const prog = -hw.getBoundingClientRect().top;
+    heroCardCfg.forEach(c => {
+      const el = document.getElementById(c.id);
+      if (!el) return;
+      // Get current base rotation (re-read if needed for mobile)
+      let currentRot = baseRot[c.id];
+      if (currentRot === undefined) {
+        // Re-read rotation from computed style (for mobile responsive changes)
+        const computed = window.getComputedStyle(el);
+        const transform = computed.transform;
+        if (transform && transform !== 'none') {
+          const values = transform.split('(')[1].split(')')[0].split(',');
+          if (values.length >= 4) {
+            currentRot = Math.round(Math.atan2(parseFloat(values[1]), parseFloat(values[0])) * 180 / Math.PI);
+            baseRot[c.id] = currentRot;
+          }
+        }
+      }
+      // Apply parallax: move upward (vy) while preserving base rotation - use translate3d for consistency
+      el.style.transform = `translate3d(0, ${prog*c.vy}px, 0) rotate(${currentRot || 0}deg)`;
+    });
+    orbCfg.forEach(o => {
+      const el = document.getElementById(o.id);
+      if (el) el.style.transform = `translate3d(0, ${prog*o.vy}px, 0)`;
+    });
+  }
+
+  // Manifesto stripes
+  const mw = document.getElementById('manifestoWrapper');
+  if (mw) {
+    const prog = -mw.getBoundingClientRect().top;
+    stripeCfg.forEach(s => {
+      const el = document.getElementById(s.id);
+      if (el) el.style.transform = `translate3d(0, ${prog*s.vy}px, 0)`;
+    });
+  }
+
+  // Products cards
+  const pw = document.getElementById('productsWrapper');
+  if (pw) {
+    const rect = pw.getBoundingClientRect();
+    const prog = -rect.top;
+    const isMobile = window.innerWidth <= 860;
+    
+    prodCardCfg.forEach(c => {
+      const el = document.getElementById(c.id);
+      if (!el) return;
+      
+      // Get current base rotation (re-read for mobile responsive changes)
+      let currentRot = baseRot[c.id];
+      if (currentRot === undefined || isMobile) {
+        // Re-read rotation from computed style (for mobile responsive changes)
+        const computed = window.getComputedStyle(el);
+        const transform = computed.transform;
+        if (transform && transform !== 'none') {
+          const values = transform.split('(')[1].split(')')[0].split(',');
+          if (values.length >= 4) {
+            currentRot = Math.round(Math.atan2(parseFloat(values[1]), parseFloat(values[0])) * 180 / Math.PI);
+            baseRot[c.id] = currentRot;
+          }
+        }
+      }
+      
+      // Apply parallax - on mobile, use similar animation style as hero section (vertical only)
+      if (isMobile) {
+        // Mobile: Simple vertical movement like hero section, preserve base rotation
+        el.style.transform = `translate3d(0, ${prog*c.vy}px, 0) rotate(${currentRot || 0}deg)`;
+      } else {
+        // Desktop: Full parallax with horizontal movement and rotation
+        el.style.transform = `translate3d(${prog*c.vx}px, ${prog*c.vy}px, 0) rotate(${(currentRot || 0) + prog*c.vr}deg)`;
+      }
+    });
+  }
+
+  ticking = false;
+}
+
+// Parallax on scroll (works on both desktop and mobile)
+window.addEventListener('scroll', () => {
+  if (!ticking) { requestAnimationFrame(runParallax); ticking = true; }
+}, { passive: true });
+
+// Mobile touch support for better scroll detection
+let lastTouchY = 0;
+window.addEventListener('touchstart', (e) => {
+  lastTouchY = e.touches[0].clientY;
+}, { passive: true });
+
+window.addEventListener('touchmove', (e) => {
+  const currentY = e.touches[0].clientY;
+  if (Math.abs(currentY - lastTouchY) > 5) {
+    if (!ticking) { 
+      requestAnimationFrame(runParallax); 
+      ticking = true; 
+    }
+    lastTouchY = currentY;
+  }
+}, { passive: true });
+
+// Initial run
+runParallax();
+
+// Scroll reveal
+const revEls = document.querySelectorAll('.reveal');
+new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); } });
+}, { threshold: 0.16 }).observe ? document.querySelectorAll('.reveal').forEach(el => {
+  new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); } });
+  }, { threshold: 0.16 }).observe(el);
+}) : null;
+
+// Count up
+document.querySelectorAll('[data-target]').forEach(el => {
+  new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const target = +el.dataset.target;
+      let v = 0; const step = target / 55;
+      const run = () => {
+        v += step;
+        if (v < target) { el.textContent = Math.floor(v); requestAnimationFrame(run); }
+        else { el.textContent = target + (target === 100 ? '%' : '+'); }
+      };
+      run();
+    });
+  }, { threshold: 0.5 }).observe(el);
+});
+
+// Ticker duplicate for seamless loop
+const t = document.getElementById('ticker');
+t.innerHTML += t.innerHTML;
+
+// WhatsApp Popup Modal
+(function initWhatsAppModal() {
+  function setupModal() {
+    const whatsappModal = document.getElementById('whatsappModal');
+    const whatsappModalClose = document.querySelector('.whatsapp-modal-close');
+
+    if (!whatsappModal) return;
+
+    // Function to show modal
+    function showWhatsAppModal(e) {
+      if (e) e.preventDefault();
+      whatsappModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Function to close modal
+    function closeWhatsAppModal() {
+      whatsappModal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Show modal when any button or navigation link is clicked
+    const buttons = document.querySelectorAll('.btn-primary, .btn-ghost, .nav-cta, .p-cta, .nav-links a');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', showWhatsAppModal);
+    });
+
+    // Close modal with close button
+    if (whatsappModalClose) {
+      whatsappModalClose.addEventListener('click', closeWhatsAppModal);
+    }
+
+    // Close modal when clicking outside
+    whatsappModal.addEventListener('click', function(e) {
+      if (e.target === whatsappModal) {
+        closeWhatsAppModal();
+      }
+    });
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && whatsappModal.classList.contains('active')) {
+        closeWhatsAppModal();
+      }
+    });
+  }
+
+  // Run immediately if DOM is ready, otherwise wait for DOMContentLoaded
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupModal);
+  } else {
+    setupModal();
+  }
+})();
+</script>
+
+<!-- WhatsApp Popup Modal -->
+<div id="whatsappModal" class="whatsapp-modal">
+  <div class="whatsapp-modal-content">
+    <button class="whatsapp-modal-close" aria-label="Close">&times;</button>
+    <div class="whatsapp-modal-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+      </svg>
+    </div>
+    <h2 class="whatsapp-modal-title">Contact Us</h2>
+    <p class="whatsapp-modal-text">Get in touch on WhatsApp</p>
+    <div class="whatsapp-modal-number">+91 6026068627</div>
+    <a href="https://wa.me/6026068627" class="whatsapp-modal-btn" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+      </svg>
+      Open WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- WhatsApp Float Button -->
+<a href="https://wa.me/6026068627" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+</a>
+
+</body>
+</html>
